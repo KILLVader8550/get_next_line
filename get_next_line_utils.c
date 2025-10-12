@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: naratass <naratass@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/12 13:28:35 by naratass          #+#    #+#             */
+/*   Updated: 2025/10/12 13:38:29 by naratass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 size_t	ft_strlen(const char *s)
@@ -31,7 +43,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	size_t	len1;
 	size_t	len2;
 	char	*str;
-	
+
 	if (!s1 && !s2)
 		return (NULL);
 	if (!s1)
@@ -48,36 +60,6 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	str[len1 + len2] = '\0';
 	free((char *)s1);
 	return (str);
-}
-
-int	find_newline(const char *s)
-{
-	int	i;
-	
-	i = 0;
-	if (!s)
-		return (0);
-	while (s[i])
-	{
-		if (s[i] == '\n')
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
-size_t	get_stash_size(char *stash)
-{
-	size_t	size;
-
-	size = 0;
-	if (!stash)
-		return (0);
-	while (stash[size] && stash[size] != '\n')
-		size++;
-	if (stash[size] == '\n')
-		size++;
-	return (size);
 }
 
 char	*ft_strdup(const char *s)
@@ -98,4 +80,20 @@ char	*ft_strdup(const char *s)
 	}
 	dest[i] = '\0';
 	return (dest);
+}
+
+int	find_newline(const char *s)
+{
+	int	i;
+
+	i = 0;
+	if (!s)
+		return (0);
+	while (s[i])
+	{
+		if (s[i] == '\n')
+			return (1);
+		i++;
+	}
+	return (0);
 }

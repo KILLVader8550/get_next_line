@@ -1,4 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: naratass <naratass@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/12 13:28:30 by naratass          #+#    #+#             */
+/*   Updated: 2025/10/12 13:47:41 by naratass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
+
+char	*get_next_line(int fd);
+char	*extract_line(char *stash);
+char	*update_stash(char *stash);
+char	*get_stash(int fd, char *stash);
+size_t	get_stash_size(char *stash);
 
 char	*get_next_line(int fd)
 {
@@ -31,13 +49,16 @@ char	*extract_line(char *stash)
 
 char	*update_stash(char *stash)
 {
-	size_t offset = get_stash_size(stash);
+	size_t	offset;
+	char	*new_stash;
+
+	offset = get_stash_size(stash);
 	if (!stash[offset])
 	{
 		free(stash);
 		return (NULL);
 	}
-	char *new_stash = ft_strdup(stash + offset);
+	new_stash = ft_strdup(stash + offset);
 	free(stash);
 	return (new_stash);
 }
@@ -65,4 +86,18 @@ char	*get_stash(int fd, char *stash)
 	}
 	free(buf);
 	return (stash);
+}
+
+size_t	get_stash_size(char *stash)
+{
+	size_t	size;
+
+	size = 0;
+	if (!stash)
+		return (0);
+	while (stash[size] && stash[size] != '\n')
+		size++;
+	if (stash[size] == '\n')
+		size++;
+	return (size);
 }
